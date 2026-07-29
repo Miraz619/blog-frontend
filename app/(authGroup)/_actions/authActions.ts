@@ -1,7 +1,10 @@
 "use server";
 
-export const loginAction = async (
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 
+export const loginAction = async (
+  _previousState: unknown,
   formData: FormData,
 ) => {
   const email = formData.get("email");
@@ -24,8 +27,23 @@ export const loginAction = async (
   );
 
   const result = await res.json();
+if (result.success) {
+  const cookieStore = await cookies();
 
-  console.log(result);
+  cookieStore.set("accessToken", result.data.accessToken, {
+    httpOnly: true,
+    maxAge: 60 * 60 * 24,
+    sameSite: "lax",
+  });
+
+    redirect("/dashboard");
+
+  // cookieStore.set("refreshToken", result.data.refreshToken, {
+  //   httpOnly: true,
+  //   maxAge: 60 * 60 * 24 * 7,
+  //   sameSite: "lax",
+  // });
+}
 
   return result;
 };
