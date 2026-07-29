@@ -1,14 +1,24 @@
+import LoginForm from "../_components/LoginForm";
+
 
 export default function LoginPage() {
-
-  console.log(process.env.BACKEND_API_URL);
   return (
-    <section className="w-full max-w-md rounded-lg border p-6">
-      <h1 className="text-3xl font-bold">Login</h1>
+    <>
+      <div className="flex min-h-screen items-center justify-center">
+        <div className="w-full max-w-2xl space-y-6 rounded-lg border p-8 shadow-lg">
+          {/* FORM GENERIC TEXTS */}
+          <div className="space-y-2 text-center">
+            <h1 className="text-3xl font-bold">Welcome Back!</h1>
 
-      <p className="mt-2">
-        Login to your Next.js Press account.
-      </p>
-    </section>
+            <p className="text-gray-500">
+              Enter your credentials to access your account
+            </p>
+          </div>
+
+            
+          <LoginForm></LoginForm>
+        </div>
+      </div>
+    </>
   );
 }
