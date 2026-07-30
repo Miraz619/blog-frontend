@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { User, Settings, LogOut } from "lucide-react";
-
+import { logout } from "@/service/logout";
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -25,8 +27,18 @@ const navItems = [
 ];
 
 export function Navbar({ user }: NavbarProps) {
-  console.log(user);
+//   console.log(user);
+ const router = useRouter();
 
+const handleUserMenuAction = async (action: string) => {
+  if (action === "logout") {
+    await logout();
+
+    toast.success("User Logged Out Successfully!");
+
+    router.push("/login");
+  }
+};
   return (
     <nav className="border-b">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4">
@@ -83,10 +95,14 @@ export function Navbar({ user }: NavbarProps) {
 
       <DropdownMenuSeparator />
 
-      <DropdownMenuItem>
-        <LogOut className="mr-2 h-4 w-4" />
-        Logout
-      </DropdownMenuItem>
+     <DropdownMenuItem
+  onClick={async () => {
+    await handleUserMenuAction("logout");
+  }}
+>
+  <LogOut className="mr-2 h-4 w-4" />
+  Logout
+</DropdownMenuItem>
     </DropdownMenuContent>
   </DropdownMenu>
 ) : (
