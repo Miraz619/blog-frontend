@@ -36,6 +36,11 @@ if (result.success) {
     sameSite: "lax",
   });
 
+   cookieStore.set("refreshToken", result.data.refreshToken, {
+    httpOnly: true,
+    maxAge: 60 * 60 * 24 * 7,
+    sameSite: "lax",
+  });
 
   const decodedToken = jwt.decode(
   result.data.accessToken,
@@ -50,11 +55,7 @@ if (result.success) {
   redirect("/author-dashboard");
 }
 
-  // cookieStore.set("refreshToken", result.data.refreshToken, {
-  //   httpOnly: true,
-  //   maxAge: 60 * 60 * 24 * 7,
-  //   sameSite: "lax",
-  // });
+ 
 }
 
   return result;

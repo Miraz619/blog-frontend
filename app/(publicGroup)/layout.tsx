@@ -1,13 +1,20 @@
-import Link from "next/link";
 
-export default function PublicLayout({
+
+
+
+const PublicLayout = async ({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) => {
+
+
   return (
-    <div>
-    
-    </div>
+    <>
+      
+      {children}
+    </>
   );
-}
+};
+
+export default PublicLayout;
